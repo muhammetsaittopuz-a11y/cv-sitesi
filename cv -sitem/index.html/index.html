@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muhammet Sait Topuz - Bulut Bilişim Operatörlüğü öğrencisi özgeçmişi.">
+  <title>Muhammet Sait Topuz | Özgeçmiş</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --paper: #ffffff;
+      --ink: #18243a;
+      --muted: #65738a;
+      --accent: #3157a4;
+      --accent-soft: #eaf0fc;
+      --line: #e5eaf2;
+      --shadow: 0 18px 50px rgba(26, 43, 75, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 42px 18px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    .resume {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #e9edf4;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 52px 58px 42px;
+      background: linear-gradient(125deg, #172b50 0%, #24477f 58%, #315da0 100%);
+      color: white;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #c7d7f5;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    .role {
+      margin: 12px 0 14px;
+      color: #dce7fb;
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+    .intro {
+      max-width: 720px;
+      margin: 0;
+      color: #e4ecfa;
+      font-size: .98rem;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 24px;
+      color: #e4ecfa;
+      font-size: .9rem;
+    }
+    .contact a { color: white; text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+    .location { color: #d4e0f4; }
+    .language {
+      display: inline-flex;
+      margin-top: 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      color: #f0f5ff;
+      font-size: .84rem;
+    }
+    .hero-actions { margin-top: 18px; }
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 9px;
+      background: #fff;
+      color: #203d70;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .download-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(0,0,0,.16);
+    }
+    @media print {
+      .hero-actions { display: none; }
+    }
+    main { padding: 38px 58px 48px; }
+    .section { margin: 0 0 34px; }
+    .section:last-child { margin-bottom: 0; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .card h3 {
+      margin: 3px 0 5px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .card p { margin: 5px 0 0; color: var(--muted); font-size: .92rem; }
+    .meta {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .status {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .experience, .project {
+      padding: 19px 21px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .experience h3, .project h3 { margin: 0 0 3px; font-size: 1rem; }
+    .subline { color: var(--accent); font-size: .86rem; font-weight: 700; }
+    .experience p, .project p { margin: 9px 0 0; color: var(--muted); font-size: .92rem; }
+    .project-list { display: grid; gap: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 7px 11px;
+      border: 1px solid #e1e8f3;
+      border-radius: 999px;
+      background: #f7f9fd;
+      color: #34445f;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .project-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent);
+      font-size: .86rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; }
+    footer {
+      padding: 18px 58px;
+      border-top: 1px solid var(--line);
+      color: #8792a4;
+      text-align: center;
+      font-size: .78rem;
+    }
+    @media (max-width: 680px) {
+      body { padding: 14px 10px; }
+      .resume { border-radius: 16px; }
+      .hero { padding: 34px 25px 30px; }
+      main { padding: 28px 25px 34px; }
+      .grid { grid-template-columns: 1fr; }
+      footer { padding: 17px 24px; }
+      .contact { display: grid; gap: 8px; }
+    }
+    @page { size: A4 portrait; margin: 8mm; }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        background: white;
+        font-size: 9pt;
+        line-height: 1.35;
+      }
+      .resume {
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .hero {
+        padding: 18px 24px 16px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      h1 { font-size: 25pt; }
+      .role { margin: 5px 0 7px; font-size: 10pt; }
+      .eyebrow { margin-bottom: 5px; font-size: 7pt; }
+      .intro { font-size: 8pt; }
+      .contact { gap: 5px 12px; margin-top: 10px; font-size: 7.5pt; }
+      .language { margin-top: 8px; padding: 4px 8px; font-size: 7pt; }
+      .hero-actions { display: none; }
+      main { padding: 14px 24px 16px; }
+      .section { margin-bottom: 13px; }
+      .section-title { margin-bottom: 7px; font-size: 10pt; gap: 8px; }
+      .grid { gap: 7px; }
+      .card, .project, .experience {
+        padding: 8px 10px;
+        border-radius: 7px;
+        break-inside: avoid;
+      }
+      .card h3, .experience h3, .project h3 { margin: 1px 0 2px; font-size: 8.5pt; }
+      .card p, .experience p, .project p { margin-top: 3px; font-size: 7.5pt; }
+      .meta, .subline { font-size: 7pt; }
+      .status { margin-top: 4px; padding: 2px 6px; font-size: 6.5pt; }
+      .project-list { gap: 7px; }
+      .tags { gap: 5px; }
+      .tag { padding: 4px 7px; font-size: 7pt; }
+      .project-link { display: none; }
+      footer { padding: 7px 20px; font-size: 6.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <header class="hero">
+      <p class="eyebrow">Özgeçmiş</p>
+      <h1>Muhammet Sait Topuz</h1>
+      <p class="role">Bulut Bilişim Operatörlüğü Öğrencisi</p>
+      <p class="intro">Bulut bilişim, ağ temelleri ve ağ güvenliği alanlarında ilerleyen; Python ve veri analizi bilgilerini problem çözme becerisiyle birleştiren aday.</p>
+      <div class="contact">
+        <span class="location">📍 Antalya, Türkiye</span>
+        <a href="mailto:muhammetsaittopuz@gmail.com">✉️ muhammetsaittopuz@gmail.com</a>
+        <a href="https://github.com/muhammetsaittopuz-a11y" target="_blank" rel="noopener">🔗 GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammetsaittopuz" target="_blank" rel="noopener">💼 LinkedIn</a>
+      </div>
+      <div class="language">Diller: Türkçe (Ana Dil) • İngilizce (Başlangıç / Orta)</div>
+      <div class="hero-actions">
+        <button class="download-button" type="button" onclick="window.print()">📄 CV'yi PDF Olarak İndir</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <h2 class="section-title">Eğitim Bilgisi</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="meta">Önlisans</span>
+            <h3>Bulut Bilişim Operatörlüğü</h3>
+            <p>Burdur Mehmet Akif Ersoy Üniversitesi</p>
+            <span class="status">Devam Ediyor</span>
+          </article>
+          <article class="card">
+            <span class="meta">Lisans</span>
+            <h3>Yönetim Bilişim Sistemleri</h3>
+            <p>Anadolu Üniversitesi · Açıköğretim</p>
+            <span class="status">Devam Ediyor</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Sertifikalar</h2>
+        <div class="grid">
+          <article class="card"><span class="meta">BTK Akademi</span><h3>İkna Becerileri</h3></article>
+          <article class="card"><span class="meta">BTK Akademi</span><h3>Bilgisayar Bilimlerine Giriş</h3></article>
+          <article class="card"><span class="meta">freeCodeCamp</span><h3>Python Sertifikası</h3></article>
+          <article class="card"><span class="meta">BTK Akademi</span><h3>Ağ Temelleri</h3></article>
+          <article class="card"><span class="meta">BTK Akademi</span><h3>Ağ Temelleri Güvenliği</h3></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">İş Geçmişi &amp; Deneyim</h2>
+        <article class="experience">
+          <h3>Garson</h3>
+          <div class="subline">Hizmet Sektörü</div>
+          <p>Yoğun iş temposunda etkili iletişim, müşteri memnuniyeti, ekip çalışması ve zaman yönetimi deneyimi edindim; ani durumlarda hızlı çözüm üretme becerimi geliştirdim.</p>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Projeler</h2>
+        <div class="project-list">
+          <article class="project">
+            <h3>Bütçe Hesaplama ve Analiz Sistemi</h3>
+            <p>C++ ile geliştirilen, bütçe ve tutar hesaplamalarına yönelik konsol tabanlı uygulama.</p>
+            <div class="subline" style="margin-top:10px">C++ • Hesaplama</div>
+            <a class="project-link" href="https://github.com/muhammetsaittopuz-a11y" target="_blank" rel="noopener">GitHub →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Yetenekler</h2>
+        <div class="tags">
+          <span class="tag">MS Office Programları</span>
+          <span class="tag">Problem Çözme</span>
+          <span class="tag">Veri Analizi</span>
+          <span class="tag">Python</span>
+          <span class="tag">Ağ Temelleri &amp; Güvenliği</span>
+          <span class="tag">İkna Becerileri</span>
+        </div>
+      </section>
+    </main>
+    <footer>Muhammet Sait Topuz · Özgeçmiş</footer>
+  </div>
+</body>
+</html>
